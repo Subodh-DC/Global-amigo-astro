@@ -1,0 +1,13 @@
+# Preserve old PHP URLs with permanent redirects on Cloudflare Pages.
+/index.php / 301
+/index.php/ / 301
+/about-us.php /about-us/ 301
+/about-us.php/ /about-us/ 301
+/service.php /services/ 301
+/service.php/ /services/ 301
+/service /services/ 301
+/service/ /services/ 301
+/product.php /product/ 301
+/product.php/ /product/ 301
+/contact.php /contact/ 301
+/contact.php/ /contact/ 301

@@ -1,0 +1,56 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+const { title, description, keywords, canonical, openGraph, home = false, robots = "index, follow" } = Astro.props;
+const canonicalURL = canonical ? new URL(canonical, Astro.site) : undefined;
+const stylesheets = [
+  "bootstrap.min.css",
+  "animate.css",
+  "custom-animation.css",
+  "slick.css",
+  "nice-select.css",
+  "swiper-bundle.css",
+  "flaticon_medical.css",
+  "font-awesome-pro.css",
+  "magnific-popup.css",
+  "spacing.css",
+  "main.css",
+];
+---
+<!doctype html>
+<html class="no-js" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Global Amigo" />
+    <meta name="robots" content={robots} />
+    {home && <meta name="language" content="English" />}
+    {home && <meta name="theme-color" content="#0b1f3a" />}
+    {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
+    {openGraph && <>
+      <meta property="og:title" content={openGraph.title} />
+      <meta property="og:description" content={openGraph.description} />
+      <meta property="og:type" content="website" />
+      <meta property="og:url" content={canonicalURL?.href} />
+    </>}
+    <link rel="shortcut icon" type="image/x-icon" href="/assets/img/logo/favicon.png" />
+    {home && <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" />}
+    {stylesheets.map(file => <link rel="stylesheet" href={'/assets/css/' + file} />)}
+  </head>
+  <body>
+    <Header />
+    <slot />
+    <Footer />
+    <script is:inline src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script is:inline src="/assets/js/wow.js"></script>
+    <script is:inline src="/assets/js/swiper-bundle.js"></script>
+    <script>
+      import "../scripts/site.js";
+      import "../scripts/contact.js";
+    </script>
+  </body>
+</html>

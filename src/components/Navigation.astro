@@ -1,0 +1,17 @@
+---
+const normalizePath = (path: string) => path.replace(/\/+$/, "") || "/";
+const currentPath = normalizePath(Astro.url.pathname);
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/about-us/", label: "About Us" },
+  { href: "/services/", label: "Services" },
+  { href: "/product/", label: "Products" },
+  { href: "/contact/", label: "Contact Us" },
+];
+---
+<nav class="it-menu-content">
+  <ul>
+    {links.map(({ href, label }) => <li><a href={href} aria-current={currentPath === normalizePath(href) ? "page" : undefined}>{label}</a></li>)}
+  </ul>
+</nav>

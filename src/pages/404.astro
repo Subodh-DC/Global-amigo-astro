@@ -1,0 +1,53 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page Not Found | Global Amigo" description="The page you are looking for does not exist." robots="noindex, follow">
+  <main>
+    <!-- error section start -->
+    <div class="error-page it-error-area">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12 text-center">
+            <div class="error-page-image wow fadeInUp" aria-hidden="true">
+              <span class="error-number">404</span>
+            </div>
+            <div class="error-page-content it-error-content">
+              <div class="section-title">
+                <h1 class="it-error-title">Oops! page not found</h1>
+              </div>
+              <div class="error-page-content-body">
+                <p class="wow fadeInUp" data-wow-delay="0.2s">The page you are looking for does not exist.</p>
+                <a class="it-btn-theme wow fadeInUp" data-wow-delay="0.4s" href="/">
+                  <span class="btn-wrap">
+                    <span class="text-one">Back to homepage</span>
+                    <span class="text-two">Back to homepage</span>
+                  </span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- error section end -->
+  </main>
+</BaseLayout>
+
+<style>
+  .error-page-image {
+    margin-bottom: 24px;
+  }
+
+  .error-number {
+    display: inline-block;
+    color: #1565c0;
+    font-size: clamp(96px, 18vw, 240px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.06em;
+  }
+
+  .error-page-content-body p {
+    margin-bottom: 28px;
+  }
+</style>

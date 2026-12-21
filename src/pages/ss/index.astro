@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeroSlider from "../../components/home/HeroSlider.astro";
+import AboutSection from "../../components/home/AboutSection.astro";
+import ExpertiseSection from "../../components/home/ExpertiseSection.astro";
+import ProductPreview from "../../components/home/ProductPreview.astro";
+import WhyChooseUs from "../../components/home/WhyChooseUs.astro";
+import ResearchSlider from "../../components/home/ResearchSlider.astro";
+const metadata = {
+  "title": "Global Amigo | Scientific Research Instruments",
+  "description": "Explore scientific research instruments from Global Amigo for biomechanics, neuroscience, physiology, gait analysis, sports science, rehabilitation research, and human performance.",
+  "keywords": "Global Amigo, scientific research instruments, biomechanics instruments, force plates, mobile EEG, gait analysis, plantar pressure sensors, 3D foot scanner, muscle oxygenation, hydration monitoring, haptic feedback, motion capture, physiological monitoring, sports science research, human performance technology",
+  "canonical": "/",
+  "home": true
+};
+---
+<BaseLayout {...metadata}>
+  <main>
+    <HeroSlider />
+    <AboutSection />
+    <ExpertiseSection />
+    <ProductPreview />
+    <WhyChooseUs />
+    <ResearchSlider />
+  </main>
+</BaseLayout>
