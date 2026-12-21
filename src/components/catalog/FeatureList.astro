@@ -1,0 +1,13 @@
+---
+const { items, variant = "grid" } = Astro.props;
+const icons = ["fa-bullseye","fa-layer-group","fa-chart-line","fa-gears"];
+---
+<div class:list={["catalog-features", variant === "steps" && "catalog-steps"]}>
+  {items.map((item, index) => {
+    const [title, description] = item.split("|");
+    return <article class="catalog-feature">
+      <span class="catalog-feature-icon"><i class={`fa-solid ${icons[index % icons.length]}`} aria-hidden="true"></i></span>
+      <div><h3>{title}</h3><p>{description}</p></div>
+    </article>;
+  })}
+</div>

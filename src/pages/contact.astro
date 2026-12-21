@@ -1,12 +1,15 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/contact-toast.css";
 const metadata = {
   "title": "Contact Global Amigo | Scientific Research Instruments",
   "description": "Contact Global Amigo to explore scientific instruments for biomechanics, neuroscience, physiology, gait analysis, human performance, and rehabilitation research. Request product information and quotations.",
-  "keywords": "Contact Global Amigo, scientific research instruments, biomechanics instruments, force plates, EEG systems, gait analysis equipment, physiological monitoring, muscle oxygenation, hydration sensors, pressure mapping, human performance research",
   "canonical": "/contact/",
   "home": false
 };
+const configuredSiteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || "").trim();
+// Official dummy keys are only allowed by the local development adapter.
+const turnstileSiteKey = (!import.meta.env.DEV && /^[123]x0{15,}/.test(configuredSiteKey)) ? "" : configuredSiteKey;
 ---
 <BaseLayout {...metadata}>
 <main>
@@ -21,7 +24,7 @@ const metadata = {
                <div class="col-md-12">
                   <div class="it-breadcrumb-content z-index-3">
                      <div class="it-breadcrumb-title-box">
-                        <h3 class="it-breadcrumb-title">Contact us</h3>
+                        <h1 class="it-breadcrumb-title">Contact us</h1>
                      </div>
                      <div class="it-breadcrumb-list-wrap">
                         <div class="it-breadcrumb-list">
@@ -44,52 +47,57 @@ const metadata = {
          <div class="col-xl-12">
             <div class="it-contact-title-box text-center mb-55">
                <span class="it-section-subtitle">Contact Us</span>
-               <h3 class="it-section-title">Let's Talk About Your Research</h3>
+               <h2 class="it-section-title">Let's Talk About Your Research</h2>
             </div>
          </div>
       </div>
       <div class="row">
          <div class="col-xl-8 col-lg-8">
             <div class="it-contact-from-wrap z-index">
-               <form id="contactForm" method="post" action="https://api.web3forms.com/submit">
-                  <input type="hidden" name="access_key" value={import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY || "73b36be4-1792-438c-9cbf-e73d2f48ff21"} />
+               <form id="contactForm" method="post" action="/api/contact">
+                  <div hidden aria-hidden="true"><label>Website <input name="website" type="text" tabindex="-1" autocomplete="off" /></label></div>
                   <input type="hidden" name="subject" value="New Contact Form Submission" />
-                  <input type="hidden" name="from_name" value="Global Amigo" />
                   <div class="row">
 
                      <div class="col-sm-6 col-12 mb-20">
                         <div class="it-contact-input-box">
-                           <input type="text" name="fname" id="fname" placeholder="First Name" required>
+                           <input type="text" name="fname" id="fname" maxlength="100" placeholder="First Name" required>
                         </div>
                      </div>
 
                      <div class="col-sm-6 col-12 mb-20">
                         <div class="it-contact-input-box">
-                           <input type="text" name="lname" id="lname" placeholder="Last Name" required>
+                           <input type="text" name="lname" id="lname" maxlength="100" placeholder="Last Name" required>
                         </div>
                      </div>
 
                      <div class="col-sm-6 col-12 mb-20">
                         <div class="it-contact-input-box">
-                           <input type="email" name="email" id="email" placeholder="Work Email Address" required>
+                           <input type="email" name="email" id="email" maxlength="254" placeholder="Work Email Address" required>
                         </div>
                      </div>
 
                      <div class="col-sm-6 col-12 mb-20">
                         <div class="it-contact-input-box">
-                           <input type="tel" name="phone" id="phone" placeholder="Phone Number" required>
+                           <input type="tel" name="phone" id="phone" maxlength="50" placeholder="Phone Number" required>
                         </div>
                      </div>
 
                      <div class="col-12 mb-30">
                         <div class="it-contact-input-box">
-                           <textarea name="message" id="message" placeholder="Tell us about your research requirements, instruments of interest, or technical questions..."
+                           <textarea name="message" id="message" maxlength="5000" placeholder="Tell us about your research requirements, instruments of interest, or technical questions..."
                               required></textarea>
                         </div>
                      </div>
 
+                     <div class="col-12 mb-20">
+                       {turnstileSiteKey ? <>
+                         <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action="contact" data-size="flexible"></div>
+                         <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                       </> : <p class="contact-unavailable" role="status">Online enquiries are temporarily unavailable. Please contact us directly by email or phone.</p>}
+                     </div>
                      <div class="col-12">
-                        <button type="submit" class="it-btn-theme">
+                        <button disabled={!turnstileSiteKey} type="submit" class="it-btn-theme">
                            <span class="btn-wrap">
                               <span class="text-one">Submit Research Enquiry</span>
                               <span class="text-two">Submit Research Enquiry</span>
@@ -97,9 +105,6 @@ const metadata = {
                         </button>
                      </div>
 
-                     <div class="col-12 mt-3">
-                        <div class="ajax-response" style="color:white" role="status" aria-live="polite"></div>
-                     </div>
 
                   </div>
                </form>
@@ -209,7 +214,7 @@ const metadata = {
                         </div>
                         <div class="it-contact__text">
                            <span>Address</span>
-                           <a href="#">225, Mainatali, MughalSarai Chandauli, Varanasi - UP 232101</a>
+                           <a href="https://www.google.com/maps/search/?api=1&amp;query=225%2C+Mainatali%2C+MughalSarai+Chandauli%2C+Varanasi" target="_blank" rel="noopener noreferrer">225, Mainatali, MughalSarai Chandauli, Varanasi - UP 232101</a>
                         </div>
                      </div>
                   </li>
@@ -238,5 +243,18 @@ const metadata = {
 </div>
 <!-- map-area-end -->
 
+   <div id="contactToast" class="contact-toast" data-state="pending" hidden>
+      <div class="contact-toast-icon" aria-hidden="true">
+         <i class="fa-solid fa-check toast-success-icon"></i>
+         <i class="fa-solid fa-exclamation toast-error-icon"></i>
+         <span class="toast-spinner"></span>
+      </div>
+      <div class="contact-toast-copy">
+         <strong data-toast-title></strong>
+         <p data-toast-message></p>
+      </div>
+      <button type="button" class="contact-toast-close" aria-label="Dismiss notification"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+   </div>
+   <span class="contact-screen-reader" data-toast-announcement role="status" aria-live="polite" aria-atomic="true"></span>
    </main>
 </BaseLayout>

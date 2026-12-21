@@ -1,0 +1,29 @@
+---
+import { partners } from "../../data/partners.js";
+import { productLink } from "../../data/catalog.js";
+import "../../styles/resources.css";
+---
+<section id="authorised-partners" class="partner-section" aria-labelledby="partners-title">
+  <div class="container">
+    <div class="partner-heading">
+      <div><span class="it-section-subtitle">Our technology network</span>
+        <h2 class="it-section-title" id="partners-title">Authorised Partners</h2>
+        <p>Explore the manufacturers we represent across scientific instrumentation and simulation technologies.</p>
+      </div>
+      <a href="/contact/" class="partner-contact">Partner product enquiries <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="partner-grid">
+      {partners.map(partner => (
+        <article class="partner-card">
+          <a href={partner.website} target="_blank" rel="noopener noreferrer" class="partner-logo" aria-label={`Visit ${partner.name} website`}>
+            <img src={`/assets/img/partners/${partner.slug}.png`} alt={`${partner.name} logo`} width="240" height="100" loading="lazy" decoding="async"/>
+          </a>
+          <div class="partner-copy">
+            <h3>{partner.name}</h3><p>{partner.category}</p>
+            <a href={productLink(partner.product)}>Explore product <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

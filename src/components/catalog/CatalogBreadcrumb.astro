@@ -1,0 +1,17 @@
+---
+const { name, kind } = Astro.props;
+const parent = kind === "product" ? { name: "Products", url: "/product/" } : {name:"Services",url:"/services/"};
+---
+<div class="it-breadcrumb-area fix it-breadcrumb-bg p-relative catalog-breadcrumb">
+  <div class="it-breadcrumb-shape-1"><img src="/assets/img/breadcrumb/shape-1.png" alt="" /></div>
+  <div class="container"><div class="it-breadcrumb-content z-index-3">
+    <h1 class="it-breadcrumb-title">{name}</h1>
+    <nav aria-label="Breadcrumb" class="it-breadcrumb-list-wrap">
+      <div class="it-breadcrumb-list">
+        <a href="/">Home</a><span class="dvdr" aria-hidden="true"> // </span>
+        <a href={parent.url}>{parent.name}</a><span class="dvdr" aria-hidden="true"> // </span>
+        <span aria-current="page">{name}</span>
+      </div>
+    </nav>
+  </div></div>
+</div>

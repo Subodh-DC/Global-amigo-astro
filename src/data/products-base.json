@@ -1,0 +1,146 @@
+[
+  {
+    "slug": "muscle-oxygen-sensor",
+    "name": "Muscle Oxygen Sensor",
+    "image": "/assets/img/catalog/muscle-oxygen-sensor.webp",
+    "alt": "Portable Muscle Oxygen Sensor",
+    "description": "Muscle oxygenation monitoring technology for studying local muscle oxygen saturation (SmO2), oxygen extraction, and physiological responses during exercise and recovery."
+  },
+  {
+    "slug": "hydration-sweat-sensor",
+    "name": "Hydration & Sweat Sensor",
+    "image": "/assets/img/catalog/hydration-sweat-sensor.webp",
+    "alt": "Nix Wearable Hydration and Sweat Sensor",
+    "description": "Wearable sweat-sensing technology for hydration-related estimates, sweat rate, and electrolyte-loss monitoring during exercise, sports science, and physiology research."
+  },
+  {
+    "slug": "haptic-suit-teslasuit",
+    "name": "Haptic Suit – TESLASUIT",
+    "image": "/assets/img/catalog/haptic-suit-teslasuit.webp",
+    "alt": "TESLASUIT Full Body Haptic VR Suit",
+    "description": "Full-body wearable technology combining haptic feedback, motion capture, and biometric sensing for immersive simulation, motor learning, and human-machine interaction research."
+  },
+  {
+    "slug": "temperature-sensor",
+    "name": "Temperature Sensor",
+    "image": "/assets/img/catalog/temperature-sensor.webp",
+    "alt": "Wearable Core Body Temperature Sensor",
+    "description": "Temperature monitoring solutions for studying core and surface temperature, thermoregulation, environmental stress, and physiological responses in research environments."
+  },
+  {
+    "slug": "lower-body-negative-pressure",
+    "name": "Lower Body Negative Pressure (LBNP)",
+    "image": "/assets/img/catalog/lower-body-negative-pressure.webp",
+    "alt": "Lower Body Negative Pressure Research Chamber",
+    "description": "Specialized LBNP chamber systems that create controlled lower-body negative pressure to support cardiovascular, autonomic, aerospace, and military physiology research."
+  },
+  {
+    "slug": "simulators",
+    "name": "Simulators – Hardware & Software",
+    "image": "/assets/img/catalog/simulators.webp",
+    "alt": "Full Motion Flight Simulator Hardware",
+    "description": "Integrated simulation solutions featuring motion platforms, cockpit mockups, virtual reality hardware, immersive displays, tracking systems, and specialized simulation software."
+  },
+  {
+    "slug": "mentalab-explore-pro",
+    "name": "Mentalab Explore Pro – Mobile EEG",
+    "image": "/assets/img/catalog/mentalab-explore-pro.webp",
+    "alt": "Mentalab Explore Pro Mobile EEG System",
+    "description": "Portable EEG instrumentation for recording electrical brain activity in research settings, supporting studies in neuroscience, cognition, motor control, and behavioral research."
+  },
+  {
+    "slug": "ps-6tl-350-motion-platform",
+    "name": "PS-6TL-350 Motion Platform",
+    "image": "/assets/img/catalog/ps-6tl-350-motion-platform.webp",
+    "alt": "PS-6TL-350 motion platform",
+    "description": "Six-degree-of-freedom motion platform technology for simulation environments, immersive applications, and specialized training and research systems.",
+    "additionalImage": {
+      "src": "/assets/img/catalog/ps-6tl-350-motion-platform-alternate.webp",
+      "alt": "Alternate view of the PS-6TL-350 motion platform"
+    }
+  },
+  {
+    "slug": "geomagic-freeform",
+    "name": "Geomagic Freeform",
+    "image": "/assets/img/catalog/geomagic-freeform.webp",
+    "alt": "Geomagic Haptic 3D Design Interface",
+    "description": "3D design and modelling workflow for creating and manipulating digital models, with haptic interaction options for product development and specialized design tasks."
+  },
+  {
+    "slug": "motek-caren-system",
+    "name": "Motek CAREN System",
+    "image": "/assets/img/catalog/motek-caren-system.webp",
+    "alt": "Motek CAREN immersive rehabilitation research environment",
+    "description": "Computer Assisted Rehabilitation Environment combining motion platforms, immersive displays, and movement measurement technologies for gait, balance, and rehabilitation research."
+  },
+  {
+    "slug": "eye-tracking-systems",
+    "name": "Eye Tracking Systems",
+    "image": "/assets/img/catalog/eye-tracking-systems.webp",
+    "alt": "VPixx TRACKPixx Eye Tracking System",
+    "description": "Eye-tracking technologies for recording gaze position, eye movements, and visual behaviour in neuroscience, cognitive research, and human performance studies."
+  },
+  {
+    "slug": "emg-physiological-signal-recording",
+    "name": "EMG & Physiological Signal Recording",
+    "image": "/assets/img/catalog/emg-physiological-signal-recording.webp",
+    "alt": "Delsys Trigno Avanti Wireless EMG Sensor",
+    "description": "Physiological signal acquisition systems for recording electromyography and other signals to support gait, sports science, neuroscience, and biomechanics research."
+  },
+  {
+    "slug": "optical-passive-marker-motion-capture",
+    "name": "Optical Passive Marker 3D Motion Capture",
+    "image": "/assets/img/catalog/optical-passive-marker-motion-capture.webp",
+    "alt": "Optical Passive Marker Motion Capture Camera System",
+    "description": "Optical motion tracking systems using reflective markers and camera-based capture for three-dimensional movement measurement and biomechanics research."
+  },
+  {
+    "slug": "electromagnetic-motion-trackers",
+    "name": "Electromagnetic 3D Motion Trackers",
+    "image": "/assets/img/catalog/electromagnetic-motion-trackers.webp",
+    "alt": "Polhemus G4 Electromagnetic Motion Tracking System",
+    "description": "Electromagnetic tracking technology for measuring three-dimensional position and orientation in biomechanics, simulation, and human movement research."
+  },
+  {
+    "slug": "optical-markerless-motion-capture",
+    "name": "Optical Markerless 3D Motion Capture",
+    "image": "/assets/img/catalog/optical-markerless-motion-capture.webp",
+    "alt": "Markerless 3D Motion Capture System",
+    "description": "Video-based motion capture technology for reconstructing human movement in three dimensions without requiring traditional reflective markers."
+  },
+  {
+    "slug": "force-platforms",
+    "name": "Force Platforms",
+    "image": "/assets/img/catalog/force-platforms.webp",
+    "alt": "Force Platform Biomechanics Laboratory",
+    "description": "Force measurement platforms for capturing ground reaction forces, moments, and centre-of-pressure data during gait, balance, running, and movement analysis."
+  },
+  {
+    "slug": "biomechanics-modelling-software",
+    "name": "3D Biomechanics Modelling & Analysis Software",
+    "image": "/assets/img/catalog/biomechanics-modelling-software.webp",
+    "alt": "Visual3D Biomechanics Modelling and Analysis Software",
+    "description": "Biomechanics modelling and analysis software for processing three-dimensional motion data, kinematics, kinetics, and synchronized force and physiological signals."
+  },
+  {
+    "slug": "haptics-force-feedback",
+    "name": "Haptics & Force Feedback Devices",
+    "image": "/assets/img/catalog/haptics-force-feedback.webp",
+    "alt": "Example of a stylus-based force-feedback haptic device",
+    "description": "Haptic interfaces and force-feedback devices for simulating touch, resistance, and physical interaction in virtual environments and research applications."
+  },
+  {
+    "slug": "immersive-display-systems",
+    "name": "Immersive Display Systems",
+    "image": "/assets/img/catalog/immersive-display-systems.webp",
+    "alt": "Illustrative immersive digital exhibition with large displays",
+    "description": "Immersive projection environments featuring curved, dome, and multi-sided displays for simulation, virtual reality, and interactive research applications."
+  },
+  {
+    "slug": "pressure-mapping-system",
+    "name": "Pressure Mapping System",
+    "image": "/assets/img/catalog/pressure-mapping-system.webp",
+    "alt": "Pressure Mapping Sensor and Analysis System",
+    "description": "Pressure mapping technologies for visualizing and measuring pressure distribution between contacting surfaces in biomechanics, ergonomics, and materials research."
+  }
+]

@@ -1,0 +1,29 @@
+.contact-toast[hidden] { display:none !important; }
+.contact-toast {
+  position:fixed; z-index:100000; inset:auto 24px 24px auto;
+  width:min(410px,calc(100vw - 48px)); padding:19px 17px; border-radius:12px;
+  background:#fff; color:#102040; border:1px solid #dce5ef; border-left:5px solid #2f66c8;
+  display:flex; gap:14px; align-items:flex-start; box-shadow:0 10px 36px #0c21432b;
+  animation:contact-toast-in .24s ease-out;
+}
+.contact-toast[data-state="success"] {border-left-color:#16855b;}
+.contact-toast[data-state="error"] {border-left-color:#c13d3d;}
+.contact-toast-icon {flex:0 0 38px; height:38px; border-radius:50%; display:grid; place-items:center; color:#255ab5; background:#edf3ff; font-size:17px;}
+.contact-toast[data-state="success"] .contact-toast-icon {color:#087348;background:#e4f7ed;}
+.contact-toast[data-state="error"] .contact-toast-icon {color:#b72b2b;background:#ffebeb;}
+.contact-toast-icon > * {display:none;}
+.contact-toast[data-state="success"] .toast-success-icon,.contact-toast[data-state="error"] .toast-error-icon,.contact-toast[data-state="pending"] .toast-spinner {display:block;}
+.toast-spinner {width:19px;height:19px;border:2px solid #bdd0f4;border-top-color:#255ab5;border-radius:50%;animation:contact-toast-spin .7s linear infinite;}
+.contact-toast-copy {flex:1; min-width:0;}
+.contact-toast-copy strong {display:block;font-size:16px;line-height:1.4; font-weight:700; margin:0 0 4px;}
+.contact-toast-copy p {margin:0;color:#47566d;font-size:14px;line-height:1.5;overflow-wrap:anywhere;}
+.contact-toast-close {flex:0 0 30px;width:30px;height:30px;display:grid;place-items:center;border:0;border-radius:6px;background:#f2f5f9;color:#23334f;cursor:pointer;}
+.contact-toast-close:hover,.contact-toast-close:focus-visible {background:#e2eaf6;outline:2px solid #326ac6;outline-offset:2px;}
+.contact-toast[data-state="pending"] .contact-toast-close {visibility:hidden;}
+.contact-screen-reader {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+@keyframes contact-toast-in {from {opacity:0;transform:translateY(12px);}to {opacity:1;transform:translateY(0);}}
+@keyframes contact-toast-spin {to {transform:rotate(360deg);}}
+@media(max-width:575px) {.contact-toast {inset:auto 12px max(12px,env(safe-area-inset-bottom)) 12px;width:auto;gap:11px;padding:15px 12px;}}
+@media(prefers-reduced-motion:reduce) {.contact-toast {animation:none;}.toast-spinner {animation:none;}}
+
+.contact-unavailable {color:#102040;background:#f5f8ff;border:1px solid #c4d2ec;border-radius:8px;padding:12px 16px;margin:0;}

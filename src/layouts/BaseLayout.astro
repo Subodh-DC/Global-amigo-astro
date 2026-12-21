@@ -1,18 +1,24 @@
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-const { title, description, keywords, canonical, openGraph, home = false, robots = "index, follow" } = Astro.props;
+const { title, description, canonical, openGraph, image = "/assets/img/logo/logo.png", robots = "index, follow", schemas = [] } = Astro.props;
 const canonicalURL = canonical ? new URL(canonical, Astro.site) : undefined;
+const socialImage = new URL(image, Astro.site).href;
+const organizationId = new URL("/#organization", Astro.site).href;
+const graph = [
+  {"@type":"Organization","@id":organizationId,name:"Global Amigo",url:new URL("/",Astro.site).href,logo:new URL("/assets/img/logo/logo.png",Astro.site).href},
+  {"@type":"WebSite","@id":new URL("/#website",Astro.site).href,name:"Global Amigo",url:new URL("/",Astro.site).href,publisher:{"@id":organizationId},inLanguage:"en-IN"},
+  ...(canonicalURL ? [{"@type":"WebPage","@id":canonicalURL.href+"#webpage",url:canonicalURL.href,name:title,description,isPartOf:{"@id":new URL("/#website",Astro.site).href},inLanguage:"en-IN"}] : []),
+  ...schemas
+];
+const jsonLd = JSON.stringify({"@context":"https://schema.org","@graph":graph}).replace(/</g,"\\u003c");
 const stylesheets = [
   "bootstrap.min.css",
   "animate.css",
   "custom-animation.css",
-  "slick.css",
-  "nice-select.css",
   "swiper-bundle.css",
   "flaticon_medical.css",
   "font-awesome-pro.css",
-  "magnific-popup.css",
   "spacing.css",
   "main.css",
 ];
@@ -25,20 +31,26 @@ const stylesheets = [
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
     <meta name="author" content="Global Amigo" />
     <meta name="robots" content={robots} />
-    {home && <meta name="language" content="English" />}
-    {home && <meta name="theme-color" content="#0b1f3a" />}
+    <meta name="theme-color" content="#0b1f3a" />
     {canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
-    {openGraph && <>
-      <meta property="og:title" content={openGraph.title} />
-      <meta property="og:description" content={openGraph.description} />
+    {canonicalURL && <>
+      <meta property="og:title" content={openGraph?.title || title} />
+      <meta property="og:description" content={openGraph?.description || description} />
       <meta property="og:type" content="website" />
-      <meta property="og:url" content={canonicalURL?.href} />
+      <meta property="og:site_name" content="Global Amigo" />
+      <meta property="og:locale" content="en_IN" />
+      <meta property="og:url" content={canonicalURL.href} />
+      <meta property="og:image" content={socialImage} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={title} />
+      <meta name="twitter:description" content={description} />
+      <meta name="twitter:image" content={socialImage} />
+      <script type="application/ld+json" set:html={jsonLd} />
     </>}
     <link rel="shortcut icon" type="image/x-icon" href="/assets/img/logo/favicon.png" />
-    {home && <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css" />}
+    <link rel="stylesheet" href="/assets/fontawesome/css/all.min.css" />
     {stylesheets.map(file => <link rel="stylesheet" href={'/assets/css/' + file} />)}
   </head>
   <body>

@@ -4,3 +4,10 @@ dist
 .git
 .env
 .DS_Store
+
+.env.*
+.dev.vars
+.dev.vars.*
+.wrangler
+**/*.pem
+**/*.key

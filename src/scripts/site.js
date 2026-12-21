@@ -34,11 +34,6 @@ function initSite() {
     if (event.key === 'Escape' && menu?.classList.contains('opened')) setMenu(false);
   });
 
-  // Preserve the template's deliberate non-navigating service headings.
-  document.querySelectorAll('[onclick="return false;"]').forEach(link => {
-    link.removeAttribute('onclick');
-    link.addEventListener('click', event => event.preventDefault());
-  });
 
   if (window.WOW) new window.WOW({ mobile: true }).init();
 

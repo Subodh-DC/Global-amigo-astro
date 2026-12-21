@@ -1,0 +1,18 @@
+{
+  "FOOTFLASH3D_ENG.pdf": ["footflash-3d", "FootFlash 3D", "Biomechanics", "Foot scanning and 3D foot measurement."],
+  "L_GLOVE.pdf": ["l-glove", "L Glove", "Biomechanics", "Product information for the glove-based measurement system."],
+  "M3D(E)- Wired.pdf": ["m3d-wired", "M3D(E) Wired", "Biomechanics", "Wired motion measurement system documentation."],
+  "Master Deck_ TESLASUIT.pdf": ["teslasuit-master-deck", "TESLASUIT Master Deck", "Simulation", "An introduction to full-body haptic and immersive interaction technology."],
+  "Mentalab_2025_Catalog.pdf": ["mentalab-2025-catalog", "Mentalab 2025 Catalog", "Neuroscience", "Mobile EEG and research instrumentation catalog."],
+  "Nix Hydration Biosensor Science and Validation.pdf": ["nix-hydration-validation", "NIX Hydration Biosensor: Science & Validation", "Physiology", "Background science and validation information for the hydration biosensor."],
+  "Nix Solo vs Nix Pro.pdf": ["nix-solo-pro", "NIX Solo vs NIX Pro", "Physiology", "Compare the Solo and Pro hydration-monitoring options."],
+  "P063OVE001 - Intro to the eCelsius Performance Connect system.3 - EN.pdf": ["ecelsius-performance-connect", "eCelsius Performance Connect", "Physiology", "BodyCAP system overview for temperature monitoring."],
+  "P190OVE001 - eTemp Performance system Overview.1 - EN.pdf": ["etemp-performance", "eTemp Performance", "Physiology", "BodyCAP temperature measurement system overview."],
+  "Tactilus Foot Insole - L-Series Gait Analysis.pdf": ["tactilus-l-series-insoles", "Tactilus L-Series Foot Insole", "Biomechanics", "Gait analysis and plantar pressure measurement information."],
+  "Tactilus Seat and Back Sensor Solution.pdf": ["tactilus-seat-back", "Tactilus Seat & Back Sensor", "Biomechanics", "Pressure measurement for seating and back-contact surfaces."],
+  "Train.Red Catalog.pdf": ["train-red-catalog", "Train.Red Catalog", "Physiology", "Muscle oxygen sensor product range."],
+  "Train.Red deck 2025 (1).pdf": ["train-red-2025-deck", "Train.Red 2025 Presentation", "Physiology", "Presentation of Train.Red muscle oxygenation technology."],
+  "VIDEO3D_brochure.pdf": ["video3d", "VIDEO3D Brochure", "Biomechanics", "Video-based three-dimensional movement analysis."],
+  "catalog_en_force_plate.pdf": ["force-plate-catalog", "Force Plate Catalog", "Biomechanics", "Force measurement platforms and related specifications."],
+  "sp202103 OEG-17H_Eng.pdf": ["oeg-17h", "OEG-17H", "Neuroscience", "Documentation for the OEG-17H research system."]
+}

@@ -1,0 +1,10 @@
+---
+const { name, kind } = Astro.props;
+---
+<section class="catalog-enquiry">
+  <div><h2>Discuss your {kind === "product" ? "equipment" : "project"} requirements</h2>
+  <p>Tell us about your intended application, required configuration and project scope.</p></div>
+  <a href={`/contact/?subject=${encodeURIComponent(name)}`} class="it-btn-theme">
+    <span class="btn-wrap"><span class="text-one">Contact us</span><span class="text-two">Contact us</span></span>
+  </a>
+</section>

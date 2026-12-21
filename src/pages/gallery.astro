@@ -1,0 +1,72 @@
+---
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResourceBreadcrumb from "../components/ResourceBreadcrumb.astro";
+import { galleryEvents } from "../data/gallery.js";
+import "../styles/resources.css";
+import "../styles/events.css";
+
+const events = galleryEvents.map(event => {
+  const directory = join(process.cwd(), "public", "assets", "img", "gallery", event.slug);
+  const files = existsSync(directory)
+    ? readdirSync(directory, { withFileTypes:true }).filter(file => file.isFile() && /\.(webp|jpe?g|png|avif)$/i.test(file.name)).map(file => file.name)
+    : [];
+  const specified = event.photos || [];
+  const ordered = [...specified.filter(photo=>files.includes(photo.file)),
+    ...files.filter(file=>!specified.some(photo=>photo.file===file)).sort().map(file=>({file,alt:event.title,caption:event.location}))];
+  const photos = ordered.map(photo=>({...photo,image:`/assets/img/gallery/${event.slug}/${encodeURIComponent(photo.file)}`}));
+  return {...event,photos};
+}).sort((a,b)=>b.startDate.localeCompare(a.startDate));
+const schemas = [{"@type":"ImageGallery",name:"Global Amigo events and exhibitions",image:events.flatMap(event=>event.photos.map(photo=>new URL(photo.image,Astro.site).href))}];
+---
+<BaseLayout title="Events & Exhibition Gallery | Global Amigo" description="Explore Global Amigo’s events and exhibitions, including its participation at the ISAM Conference 2026 in Bengaluru." canonical="/gallery/" image={events.flatMap(event=>event.photos)[0]?.image || "/assets/img/logo/logo.png"} schemas={schemas}>
+  <main>
+    <ResourceBreadcrumb name="Gallery" />
+    <section class="resource-section container" aria-label="Events and exhibitions">
+      {events.map(event => (
+        <article class="event-album" id={event.slug}>
+          <header class="event-heading">
+            <span class="it-section-subtitle">Events &amp; exhibitions</span>
+            <h2 class="it-section-title">{event.title}</h2>
+            <div class="event-meta">
+              <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> {event.date}</span>
+              <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {event.location}</span>
+            </div>
+          </header>
+          <div class:list={["event-story", !event.photos.length && "event-story-no-photo"]}>
+            {event.photos.length > 0 && (
+              <a class="event-lead gallery-image" href={event.photos[0].image} data-lightbox data-title={event.photos[0].caption} data-caption={event.title} aria-label={`Enlarge ${event.photos[0].alt}`}>
+                <img src={event.photos[0].image} alt={event.photos[0].alt} decoding="async" fetchpriority="high" />
+                <span class="gallery-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+              </a>
+            )}
+            <div class="event-copy">{event.description.map(paragraph=><p>{paragraph}</p>)}</div>
+          </div>
+          {event.photos.length > 1 && (
+            <div class="event-photographs">
+              <h3>Highlights from the event</h3>
+              <div class="event-photo-grid">
+                {event.photos.slice(1).map(photo => (
+                  <figure class="event-photo">
+                    <a class="gallery-image" href={photo.image} data-lightbox data-title={photo.caption} data-caption={event.title} aria-label={`Enlarge ${photo.alt}`}>
+                      <img src={photo.image} alt={photo.alt} loading="lazy" decoding="async"/>
+                      <span class="gallery-zoom" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                    </a>
+                    <figcaption>{photo.caption}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+    <dialog class="gallery-dialog" id="gallery-lightbox" aria-labelledby="gallery-dialog-title">
+      <button type="button" class="gallery-close" data-close-lightbox aria-label="Close image"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+      <img data-lightbox-image alt="" />
+      <div><h2 id="gallery-dialog-title"></h2><p data-lightbox-caption></p></div>
+    </dialog>
+  </main>
+</BaseLayout>
+<script>import "../scripts/resources.js";</script>

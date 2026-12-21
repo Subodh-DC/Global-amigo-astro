@@ -1,0 +1,24 @@
+---
+import { productLink } from "../../data/catalog.js";
+const { product, index = 0 } = Astro.props;
+const href = productLink(product.slug);
+---
+<div class="col-xl-4 col-lg-4 col-md-6 mb-30 wow itfadeUp" data-wow-delay={`.${3 + (index % 3) * 2}s`}>
+  <article class="it-service-item catalog-card">
+    <a class="it-service-thumb mb-25 d-block" href={href} aria-label={`View ${product.name}`}>
+      <img src={product.image} alt={product.alt} loading="lazy" decoding="async" width="420" height="260" style="width:100%;height:260px;object-fit:contain;" />
+    </a>
+    <div class="it-service-content">
+      <h3 class="it-service-title mb-15"><a class="hover-anim" href={href}>{product.name}</a></h3>
+      <p>{product.description}</p>
+      {product.configurable && <p class="small">Configuration on enquiry</p>}
+      <a href={href} class="catalog-card-link" aria-label={`Explore ${product.name}`}>View details <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+  </article>
+</div>
+<style>
+  .catalog-card {height:100%; display:flex; flex-direction:column;}
+  .it-service-content {flex:1;display:flex;flex-direction:column;align-items:flex-start;}
+  .catalog-card-link {color:var(--it-theme-1);font-weight:600;margin-top:auto;padding-top:8px;}
+  .catalog-card-link:hover {text-decoration:underline;}
+</style>

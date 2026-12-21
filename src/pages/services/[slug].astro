@@ -1,0 +1,54 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { products, services, serviceLink } from "../../data/catalog.js";
+import CatalogBreadcrumb from "../../components/catalog/CatalogBreadcrumb.astro";
+import ProductCard from "../../components/catalog/ProductCard.astro";
+import FeatureList from "../../components/catalog/FeatureList.astro";
+import Enquiry from "../../components/catalog/Enquiry.astro";
+import "../../styles/catalog.css";
+export function getStaticPaths() {
+  return services.map(service => ({ params: { slug: service.slug }, props: { service } }));
+}
+const { service } = Astro.props;
+const path = serviceLink(service.slug);
+const recommendations = service.recommendations.map(slug => products.find(product=>product.slug===slug));
+const schemas = [
+  {"@type":"Service",name:service.name,description:service.description,url:new URL(path,Astro.site).href,provider:{"@type":"Organization","@id":new URL("/#organization",Astro.site).href}},
+  {"@type":"BreadcrumbList",itemListElement:[{name:"Home",item:"/"},{name:"Services",item:"/services/"},{name:service.name,item:path}].map((item,index)=>({"@type":"ListItem",position:index+1,name:item.name,item:new URL(item.item,Astro.site).href}))},
+];
+---
+<BaseLayout title={`${service.name} Services | Global Amigo`} description={service.description} canonical={path} image={service.images[0][0]} schemas={schemas}>
+  <main class:list={["catalog-detail","catalog-service",`catalog-${service.layout}`]}>
+    <CatalogBreadcrumb name={service.name} kind="service" />
+    <section class="container catalog-section">
+      <div class="catalog-intro">
+        <figure class="catalog-image"><img src={service.images[0][0]} alt={service.images[0][1]} width="680" height="490" fetchpriority="high" decoding="async"/></figure>
+        <div class="catalog-intro-copy">
+          <span class="it-section-subtitle"><i class={`fa-solid ${service.icon}`} aria-hidden="true"></i> Our expertise</span>
+          <h2 class="it-section-title">{service.headline}</h2>
+          <p class="catalog-lead">{service.description}</p>
+          <p>{service.overview}</p>
+        </div>
+      </div>
+    </section>
+    <section class="catalog-band"><div class="container">
+      <span class="it-section-subtitle">Areas of focus</span><h2 class="it-section-title">How we can support your requirements</h2>
+      <FeatureList items={service.scope} variant={service.layout==="sensor" ? "steps" : "grid"}/>
+    </div></section>
+    <section class="container catalog-section">
+      <div class="catalog-intro catalog-process">
+        <figure class="catalog-image"><img src={service.images[1][0]} alt={service.images[1][1]} width="680" height="490" loading="lazy" decoding="async"/></figure>
+        <div><span class="it-section-subtitle">Project approach</span><h2 class="it-section-title">From enquiry to configuration</h2>
+          <ol class="catalog-process-list">{service.process.map(step=><li>{step}</li>)}</ol>
+          <h2 class="catalog-subheading">What this means for your project</h2><p>{service.outcomes}</p>
+        </div>
+      </div>
+      <Enquiry name={service.name} kind="service"/>
+    </section>
+    <section class="catalog-band catalog-recommendations"><div class="container">
+      <span class="it-section-subtitle">Related technologies</span><h2 class="it-section-title mb-30">Recommended products for {service.name}</h2>
+      <div class="row">{recommendations.map((product,index)=><ProductCard {product} {index}/>)}</div>
+      <a class="catalog-text-link" href="/product/">Explore all products <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+    </div></section>
+  </main>
+</BaseLayout>

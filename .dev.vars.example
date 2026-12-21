@@ -1,0 +1,10 @@
+# Server-only values. Copy to .dev.vars for local Wrangler testing.
+# The .dev.vars file is ignored by Git; do not commit real values.
+ZOHO_REGION=in
+ZOHO_CLIENT_ID=
+ZOHO_CLIENT_SECRET=
+ZOHO_REFRESH_TOKEN=
+ZOHO_ACCOUNT_ID=
+ZOHO_FROM_EMAIL=
+CONTACT_TO_EMAIL=
+TURNSTILE_SECRET_KEY=

@@ -1,0 +1,49 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ResourceBreadcrumb from "../components/ResourceBreadcrumb.astro";
+import { brochures } from "../data/brochures.js";
+import "../styles/resources.css";
+const categories = ["All", ...new Set(brochures.map(brochure => brochure.category))];
+const schemas = [{"@type":"CollectionPage",name:"Global Amigo brochures",hasPart:brochures.map(b=>({"@type":"DigitalDocument",name:b.title,encodingFormat:"application/pdf",url:new URL(b.href,Astro.site).href}))}];
+---
+<BaseLayout title="Product Brochures & Catalogs | Global Amigo" description="Browse and download product brochures, manufacturer catalogs and technical PDF documentation for research instruments and simulation technology." canonical="/brochure/" schemas={schemas}>
+  <main>
+    <ResourceBreadcrumb name="Brochures" />
+    <section class="resource-section container" data-resource-list>
+      <div class="resource-heading">
+        <div><span class="it-section-subtitle">Product documentation</span>
+          <h2 class="it-section-title">Brochures &amp; technical catalogs</h2>
+          <p>View or download the available manufacturer documentation to explore instruments and technologies in greater detail.</p>
+        </div>
+        <a href="/contact/" class="resource-link">Ask for product information <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+      </div>
+      <div class="brochure-controls">
+        <div class="resource-filters" aria-label="Filter brochures">
+          {categories.map(category => <button type="button" data-category-filter={category} aria-pressed={category === "All"}>{category}</button>)}
+        </div>
+        <label class="resource-search"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input data-resource-search type="search" aria-label="Search brochures" placeholder="Search brochures" /></label>
+      </div>
+      <p class="resource-count" data-resource-count aria-live="polite">{brochures.length} brochures available</p>
+      <div class="brochure-grid">
+        {brochures.map(brochure => (
+          <article class="brochure-card" data-resource-card data-category={brochure.category} data-search={`${brochure.title} ${brochure.description} ${brochure.category} ${brochure.filename}`}>
+            <a href={brochure.href} class="brochure-cover" target="_blank" rel="noopener noreferrer" aria-label={`Open ${brochure.title} PDF`}>
+              {brochure.cover ? <img src={brochure.cover} alt={`${brochure.title} cover`} loading="lazy" decoding="async" width="320" height="420"/> : <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>}
+              <span class="brochure-pdf-label"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> PDF</span>
+            </a>
+            <div class="brochure-copy">
+              <span class="resource-category">{brochure.category}</span><h3>{brochure.title}</h3><p>{brochure.description}</p>
+              <p class="brochure-meta">{brochure.pages && `${brochure.pages} ${brochure.pages === 1 ? "page":"pages"} · `}{brochure.size}</p>
+              <div class="brochure-actions">
+                <a class="brochure-view" href={brochure.href} target="_blank" rel="noopener noreferrer">View PDF <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                <a class="brochure-download" href={brochure.href} download aria-label={`Download ${brochure.title}`}><i class="fa-solid fa-download" aria-hidden="true"></i> Download</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div data-resource-empty hidden class="resource-empty">No brochures match your search. Try another term or category.</div>
+    </section>
+  </main>
+</BaseLayout>
+<script>import "../scripts/resources.js";</script>

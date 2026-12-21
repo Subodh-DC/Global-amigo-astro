@@ -1,0 +1,72 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { products, services, productLink, serviceLink } from "../../data/catalog.js";
+import CatalogBreadcrumb from "../../components/catalog/CatalogBreadcrumb.astro";
+import FeatureList from "../../components/catalog/FeatureList.astro";
+import Enquiry from "../../components/catalog/Enquiry.astro";
+import "../../styles/catalog.css";
+export function getStaticPaths() {
+  return products.map(product => ({ params: { slug: product.slug }, props: { product } }));
+}
+const { product } = Astro.props;
+const path = productLink(product.slug);
+const [question, answer] = product.faq.split("|");
+const related = services.filter(service => service.recommendations.includes(product.slug));
+const schemas = [
+  {"@type":"Product",name:product.name,description:product.description,image:product.image,url:new URL(path,Astro.site).href,category:product.category},
+  {"@type":"BreadcrumbList",itemListElement:[{name:"Home",item:"/"},{name:"Products",item:"/product/"},{name:product.name,item:path}].map((item,index)=>({"@type":"ListItem",position:index+1,name:item.name,item:new URL(item.item,Astro.site).href}))},
+];
+---
+<BaseLayout title={`${product.name} | Global Amigo`} description={product.description} canonical={path} image={product.image} schemas={schemas}>
+  <main class:list={["catalog-detail",`catalog-${product.layout}`]}>
+    <CatalogBreadcrumb name={product.name} kind="product" />
+    <section class="container catalog-section">
+      <div class="catalog-intro">
+        <figure class="catalog-image">
+          <img src={product.image} alt={product.alt} width="680" height="490" fetchpriority="high" decoding="async"/>
+          <figcaption>{product.configurable ? "Illustrative configuration" : "Product / technology reference image"}</figcaption>
+        </figure>
+        <div class="catalog-intro-copy">
+          <span class="it-section-subtitle">{product.category}</span>
+          <h2 class="it-section-title">{product.headline}</h2>
+          <p class="catalog-lead">{product.description}</p>
+          <p>{product.overview}</p>
+          {product.configurable && <p class="catalog-note">Configuration and availability subject to enquiry.</p>}
+          <a class="it-btn-theme" href={`/contact/?subject=${encodeURIComponent(product.name)}`}><span class="btn-wrap"><span class="text-one">Request information</span><span class="text-two">Request information</span></span></a>
+        </div>
+      </div>
+    </section>
+    {product.layout === "sensor" ? (
+      <section class="catalog-band"><div class="container catalog-split">
+        <div><span class="it-section-subtitle">Measurement capabilities</span><h2 class="it-section-title">What it helps you study</h2><FeatureList items={product.features} variant="steps"/></div>
+        <aside class="catalog-panel"><h2>Research applications</h2><ul class="catalog-checklist">{product.applications.map(item=><li><i class="fa-solid fa-check" aria-hidden="true"></i>{item}</li>)}</ul><h2>Choosing the right configuration</h2><p>{product.planning}</p></aside>
+      </div></section>
+    ) : product.layout === "workflow" ? (
+      <>
+        <section class="catalog-band"><div class="container"><span class="it-section-subtitle">Technology workflow</span><h2 class="it-section-title">From input to analysis</h2><FeatureList items={product.features}/></div></section>
+        <section class="container catalog-section catalog-split"><div><h2 class="it-section-title">Planning your workflow</h2><p>{product.planning}</p></div><aside class="catalog-panel"><h2>Applications</h2><ul class="catalog-checklist">{product.applications.map(item=><li><i class="fa-solid fa-check" aria-hidden="true"></i>{item}</li>)}</ul></aside></section>
+      </>
+    ) : (
+      <>
+        <section class="catalog-band"><div class="container"><span class="it-section-subtitle">System capabilities</span><h2 class="it-section-title">Key components &amp; capabilities</h2><FeatureList items={product.features}/></div></section>
+        <section class="container catalog-section catalog-split">
+          <aside class="catalog-panel"><h2>Where it fits</h2><ul class="catalog-checklist">{product.applications.map(item=><li><i class="fa-solid fa-check" aria-hidden="true"></i>{item}</li>)}</ul></aside><div><h2 class="it-section-title">Integration and selection</h2><p>{product.planning}</p></div>
+        </section>
+      </>
+    )}
+    {product.additionalImage && <section class="container catalog-section catalog-extra-image">
+      <figure class="catalog-image"><img src={product.additionalImage.src} alt={product.additionalImage.alt} width="680" height="490" loading="lazy" decoding="async"/><figcaption>{product.additionalImage.alt}</figcaption></figure>
+    </section>}
+    <section class="container catalog-section catalog-final">
+      <div class="catalog-faq">
+        <h2 class="it-section-title">Frequently asked question</h2>
+        <details open><summary>{question}</summary><p>{answer}</p></details>
+        {product.source && <p><a class="catalog-text-link" href={product.source} target="_blank" rel="noopener noreferrer">Manufacturer information <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a></p>}
+        <p class="catalog-note">Exact specifications, accessories, licensing and availability are confirmed for the selected configuration.</p>
+        {related.length > 0 && <p>Related expertise: {related.map((service,i)=><>{i>0 && " · "}<a class="catalog-text-link" href={serviceLink(service.slug)}>{service.name}</a></>)}</p>}
+      </div>
+      <Enquiry name={product.name} kind="product" />
+      <a class="catalog-text-link" href="/product/"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Browse all products</a>
+    </section>
+  </main>
+</BaseLayout>
